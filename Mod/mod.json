@@ -1,0 +1,97 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "version": "v2.4.0",
+    "id": "you.irl-gd-robot",
+    "name": "GD Robot",
+    "developer": "You",
+    "description": "Drives a physical solenoid via Arduino serial with HUD overlays",
+    "settings": {
+        "serial-header": {
+            "type": "title",
+            "name": "Hardware & Timing"
+        },
+        "enabled": {
+            "type": "bool",
+            "name": "Enable Robot Output",
+            "description": "Send serial signals to the solenoid during gameplay (blocks coins and stars while active).",
+            "default": true
+        },
+        "safe-mode": {
+            "type": "bool",
+            "name": "Anti-Cheat Safe Mode",
+            "description": "Blocks robot/macro assistance completely.",
+            "default": false
+        },
+        "com-port": {
+            "type": "string",
+            "name": "Arduino COM Port",
+            "description": "Windows COM port name (e.g., COM3 or COM10).",
+            "default": "COM3"
+        },
+        "macro-file": {
+            "type": "file",
+            "name": "Macro JSON File",
+            "description": "Select a .json replay file to play back.",
+            "default": "",
+            "control": {
+                "dialog": "open",
+                "filters": [
+                    {
+                        "files": ["*.json"],
+                        "description": "JSON Macro Files (*.json)"
+                    }
+                ]
+            }
+        },
+        "fps-preset": {
+            "type": "int",
+            "name": "FPS Preset (0=Auto, 1=60, 2=120, 3=240)",
+            "description": "Slide between Auto (JSON fps), 60fps, 120fps, and 240fps.",
+            "default": 0,
+            "min": 0,
+            "max": 3,
+            "control": {
+                "slider": true
+            }
+        },
+        "gamemode-profile": {
+            "type": "int",
+            "name": "Mode (0=Norm, 1=Ship, 2=Wave, 3=Swing, 4=Spam)",
+            "description": "Slide between Normal, Ship, Wave, Swing, and Spam timing profiles.",
+            "default": 1,
+            "min": 0,
+            "max": 4,
+            "control": {
+                "slider": true
+            }
+        },
+        "tick-offset": {
+            "type": "int",
+            "name": "Press Advance (Ticks)",
+            "description": "Base ticks early (at 240 TPS) to fire the solenoid.",
+            "default": 4,
+            "min": 0,
+            "max": 30,
+            "control": {
+                "slider": true
+            }
+        },
+        "speed-compensation": {
+            "type": "bool",
+            "name": "Speed Change Compensation",
+            "description": "Scales effective tick advance slightly with dt during speed portals.",
+            "default": true
+        },
+        "test-click": {
+            "type": "button",
+            "name": "Test Solenoid",
+            "description": "Sends a non-blocking test pulse to verify your COM connection.",
+            "buttons": {
+                "pulse": "Pulse"
+            }
+        }
+    }
+}
